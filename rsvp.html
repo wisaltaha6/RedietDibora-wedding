@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>RSVP</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Georgia, serif;
+      background: #fdfaf6; /* off-white */
+      text-align: center;
+      padding: 25px 15px;
+    }
+    h1 {
+      font-size: 36px; /* larger title */
+      margin-bottom: 25px;
+      color: #333;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+    input, select {
+      padding: 18px;
+      width: 95%;
+      max-width: 340px;
+      border: 1.5px solid #c9a227;
+      border-radius: 25px;
+      font-size: 18px;
+    }
+    .gold-button {
+      background: #c9a227;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 25px;
+      font-size: 18px;
+      text-decoration: none;
+      margin: 10px 0;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s;
+    }
+    .gold-button:hover {
+      transform: scale(1.05);
+    }
+    .guest-input {
+      margin-top: 10px;
+      font-size: 18px;
+      padding: 16px;
+      width: 95%;
+      max-width: 340px;
+      border-radius: 25px;
+      border: 1.5px solid #c9a227;
+    }
+    select option {
+      font-size: 18px;
+    }
+    a.gold-button {
+      display: inline-block;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<section class="section">
+  <h1>RSVP</h1>
+
+  <form id="rsvpForm" action="https://formspree.io/f/mzddqbje" method="POST" target="_blank">
+
+    <input name="yourName" placeholder="Your Name" required>
+
+    <div id="guestContainer"></div>
+
+    <button type="button" id="addGuest" class="gold-button">Add Guest</button>
+
+    <select name="attendance" required>
+      <option value="">Will you attend?</option>
+      <option value="Yes">Yes, I will attend</option>
+      <option value="No">Sorry, I cannot attend</option>
+    </select>
+
+    <button class="gold-button" type="submit">Submit</button>
+  </form>
+
+  <a href="index.html" class="gold-button">Back</a>
+</section>
+
+<!-- DO NOT AUTOPLAY HERE -->
+<audio id="weddingMusic" src="weddingmusic.mp3" loop></audio>
+
+<script>
+  // ADD GUEST LOGIC
+  const addGuestBtn = document.getElementById("addGuest");
+  const guestContainer = document.getElementById("guestContainer");
+  let guestCount = 0;
+  const maxGuests = 6;
+
+  addGuestBtn.addEventListener("click", () => {
+    if (guestCount < maxGuests) {
+      guestCount++;
+      const input = document.createElement("input");
+      input.type = "text";
+      input.name = "guest" + guestCount;
+      input.placeholder = "Guest " + guestCount + " Name";
+      input.classList.add("guest-input");
+      guestContainer.appendChild(input);
+    } else {
+      alert("You can add up to 6 guests only.");
+    }
+  });
+
+  // Start music if page loads from RSVP (user already tapped once)
+  const music = document.getElementById("weddingMusic");
+  document.addEventListener("DOMContentLoaded", () => {
+      music.play().catch(() => {});
+  });
+</script>
+
+</body>
+</html>
